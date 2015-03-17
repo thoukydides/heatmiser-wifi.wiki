@@ -1,5 +1,3 @@
-#summary Links between Wiki pages
-
  * [Project Home](https://github.com/thoukydides/heatmiser-wifi)
  * Installation Instructions
    * [[Introduction|Installation]]
