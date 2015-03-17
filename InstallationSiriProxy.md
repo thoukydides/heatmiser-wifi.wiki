@@ -1,0 +1,134 @@
+# Voice Control from an iPhone or iPad via SiriProxy #
+
+Pete Lamonica's [SiriProxy](https://github.com/plamoni/SiriProxy) allows the connection between an iPhone or iPad and Apple's Siri servers to be intercepted. Plugins can then be used to locally extend the functionality of Siri. This project includes such a plugin to enable Heatmiser Wi-Fi thermostats to be interrogated and controled by voice from iOS devices. It supports multiple heterogeneous Wi-Fi thermostats with full control over both central heating and hot water settings.
+
+<font color='red'><b>Note: SiriProxy does not currently work with iOS 7; see <a href='https://github.com/plamoni/SiriProxy/issues/542'>SiriProxy issue 542 on GitHub</a> for details.</b></font>
+
+## SiriProxy Setup ##
+
+The first step is to install and configure SiriProxy in accordance with its [Setup Instructions](https://github.com/plamoni/SiriProxy#set-up-instructions). This can be quite tricky but some of these [SiriProxy Setup Hints](InstallationSiriProxyHints.md) may be helpful.
+
+Before continuing verify that SiriProxy is correctly installed by starting Siri and asking it to:
+  * `Test Siri Proxy`
+
+If everything is working then it should respond with:
+<blockquote><pre>Siri Proxy is up and running!</pre></blockquote>
+
+## HeatmiserWiFi SiriProxy Plugin Configuration ##
+
+For systems that only have a single thermostat it is straightforward to add and configure this plugin. Start by adding the following lines to the end of `~/.siriproxy/config.yml` file:
+<blockquote><pre>    - name: 'HeatmiserWiFi'<br>
+path: '~/heatmiser-wifi-read-only/siriproxy'</pre></blockquote>
+
+These can be copied from the included `~/heatmiser-wifi-read-only/siriproxy/config-info.yml` file.
+
+Next tell SiriProxy to update the necessary gems:
+```sh
+
+siriproxy bundle```
+
+Finally, restart SiriProxy to load the new plugin:
+```sh
+
+sudo restart siriproxy```
+
+It is a good idea to check the logging output from SiriProxy to verify that the plugin is being loaded without any errors being reported:
+```sh
+
+sudo tail -f /var/log/upstart/siriproxy.log```
+
+### Configuration of Multiple Thermostats ###
+
+If there are multiple thermostats then define friendly names for them. These can then be used in voice commands to specify the thermostat(s) to be controlled. This configuration is also done in the `~/.siriproxy/config.yml` file:
+<blockquote><pre>    - name: 'HeatmiserWiFi'<br>
+path: '~/heatmiser-wifi-read-only/siriproxy'<br>
+thermostats:<br>
+'heatmiser':<br>
+- 'hallway'<br>
+'192.168.0.42':<br>
+- 'bedroom'<br>
+- 'my bedroom'</pre></blockquote>
+
+For each thermostat the hostname or IP address is given first followed by a list of aliases which may be used in voice commands. All of the hostnames and aliases should be enclosed within quotation marks. This example defines two thermostats: the first with hostname `heatmiser` and an alias of `hallway`, and the second with IP address `192.168.0.42` and two aliases `bedroom` and `my bedroom`.
+
+The hostnames should exactly match those listed on the `HOST` line of the `/etc/heatmiser.conf` file. The hostname is not automatically included in the aliases; explicitly list it as an alias if required.
+
+The first alias listed for each thermostat should be its preferred name; this will always be used to identify that thermostat in Siri's responses (with any occurence of `my` changed to `your`). Do not include `thermostat` as part of the aliases since that is added automatically.
+
+After editing the configuration file SiriProxy should be restarted for the changes to take effect:
+```sh
+
+sudo restart siriproxy```
+
+## Supported Voice Commands ##
+
+This plugin supports a large number of commands, and is quite flexible about the phrasing and words used. The following are just examples to give an idea of what is possible; experiment or look at the [source code](https://code.google.com/p/heatmiser-wifi/source/browse/trunk/siriproxy/lib/siriproxy-heatmiserwifi.rb) to see what other commands can be used.
+
+If a command that you would expect to work is unrecognised or behaves incorrectly then please [contact the author](Contact.md).
+
+Queries:
+  * `What is the hallway thermostat status?`
+  * `Check the status of all thermostats.`
+
+Actions:
+  * `Switch the hallway and bedroom thermostats on.`
+  * `Turn off the Heatmiser thermostat.`
+  * ~~`Set the thermostat to holiday mode until 25 December.`~~ _(implementation not yet complete)_
+  * `Cancel all thermostats away mode.`
+  * `Cancel on holiday for bedroom thermostat.`
+
+### Voice Commands for Heating ###
+
+Queries:
+  * `What is the interior temperature?`
+  * `How hot is it indoors?`
+  * `Is it cold inside?`
+  * `What is the thermostat temperature?`
+  * `What are the temperatures of the hallway and bedroom thermostats?`
+  * `Is the central heating enabled?`
+  * `Check the hallway heating status.`
+
+Actions:
+  * `Set the hallway and bedroom thermostats to 21°.`
+  * `Set the temperature to 15 Celsius.`
+  * `Increase target temperature by 2°.`
+  * `Lower bedroom temperature by 3° Centigrade.`
+  * `Hold the temperature for an hour.`
+  * `Maintain the bedroom temperature until 9 o'clock.`
+  * `Hold the hallway thermostat at 21° for 20 minutes.`
+  * `Hold temperature at 20 Cesius for 2 hours.`
+  * `Set all thermostats target temperature to 19° and hold for an hour.`
+  * `Set temperature to 22 Centigrade and hold for 30 minutes.`
+  * `Hold the bedroom and hallway thermostats at 70° Fahrenheit until 9:30 PM.`
+  * `Keep temperature at 18° Celsius until 5 PM.`
+  * `Set hallway thermostat target temperature to 20 Celsius and hold until 7 o'clock.`
+  * `Set temperature to 22° and maintain until 7:30 AM.`
+  * `Cancel all thermostats temperature hold.`
+  * `Stop target temperature hold.`
+  * `Terminate holding bedroom temperature.`
+  * `Place all thermostats in frost protection mode.`
+  * `Put the thermostat in heating mode.`
+  * `Enable frost protect mode.`
+  * `Disable bedroom heating.`
+  * `Switch heating on.`
+  * `Turn off hallway and bedroom heating.`
+
+### Voice Commands for Hot Water ###
+
+Queries:
+  * `Is hot water active?`
+  * `Interrogate the bedroom hot water status.`
+
+Actions:
+  * `Switch hot water on.`
+  * `Turn off bedroom hot water.`
+  * `Enable all hot water.`
+  * `Extend hot water for 1 hour.`
+  * `Boost bathroom thermostat for 30 minutes.`
+  * `Boost hot water until 8 o'clock.`
+  * `Boost all thermostats until 9:20 PM.`
+  * `Cancel the hot water override.`
+
+## A Simpler Alernative ##
+
+[Dave Black](http://thelifeofraspberrypi.blogspot.co.uk/) has produced an alternative SiriProxy plugin that also builds on this project's Perl scripts. For [Raspberry Pi](http://www.raspberrypi.org/) owners this is much easier to setup because Dave has released a [pre-prepared disk image](http://thelifeofraspberrypi.blogspot.co.uk/2013/06/setting-up-siriproxy-to-heatmiser-image.html). However, its functionality is much more limited. In particular, it only supports a single thermostat and does not provide any support for controlling hot water... although it does include more esoteric features such as being able to tweet the thermostat's status.
