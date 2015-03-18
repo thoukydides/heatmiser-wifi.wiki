@@ -111,4 +111,4 @@ Check correct operation again by running the script, but without the hostname an
 
 ~/heatmiser-wifi-read-only/bin/heatmiser.pl```
 
-If everything is working properly then you can now setup the [Web Interface](InstallationWebInterface.md) to log the thermostat's operation and plot charts of the temperature. Alternatively, setup [Automatic Time Synchronisation](InstallationTimeSync.md) to keep your thermostat's clock accurate and automatically adjust to the start and end of summer (daylight saving) time. Or install the [SiriProxy Plugin](InstallationSiriProxy.md) to enable voice Control from an iPhone or iPad.
+If everything is working properly then you can now setup the [Web Interface](InstallationWebInterface) to log the thermostat's operation and plot charts of the temperature. Alternatively, setup [Automatic Time Synchronisation](InstallationTimeSync) to keep your thermostat's clock accurate and automatically adjust to the start and end of summer (daylight saving) time. Or install the [SiriProxy Plugin](InstallationSiriProxy) to enable voice Control from an iPhone or iPad.

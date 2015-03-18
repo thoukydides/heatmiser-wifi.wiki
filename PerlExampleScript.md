@@ -1,6 +1,6 @@
 # Example of Creating a New Perl Script #
 
-The Perl modules within this project provide support for reading and writing all of the thermostats' settings and status that can be accessed via their Wi-Fi system protocol interface. It is relatively simple to create new scripts using these libraries. Alternatively, there is a script that provides the same access from other languages using a [JSON control interface](JSONControlScript.md).
+The Perl modules within this project provide support for reading and writing all of the thermostats' settings and status that can be accessed via their Wi-Fi system protocol interface. It is relatively simple to create new scripts using these libraries. Alternatively, there is a script that provides the same access from other languages using a [JSON control interface](JSONControlScript).
 
 To illustrate the process we will create a new script called `heatmiser_on.pl` that sets the target temperature of a single thermostat to the value specified on the command line.
 
@@ -63,7 +63,7 @@ heatmiser_config::set(host => [h => $opt_h], pin => [p => $opt_p]);```
 
 This specifies two configuration options that should be set. Taking the first as an example, it is setting a configuration option called `host` based on the `$opt_h` value extracted from the command line. If `$opt_h` is `undef` then it will leave the value obtained from the configuration file. If the configuration file also did not specify a value then an error will be reported, suggesting that a value should be set either via a `HOST <value>` entry in a configuration file or an `-h <value>` command line switch.
 
-The scripts use several [standard configuration options](ConfigurationOptions.md), but new ones can be added simply by setting their values in the same way. A few of the standard options are allowed to not have values set, but any new ones are required to have a value otherwise an error will be reported.
+The scripts use several [standard configuration options](ConfigurationOptions), but new ones can be added simply by setting their values in the same way. A few of the standard options are allowed to not have values set, but any new ones are required to have a value otherwise an error will be reported.
 
 The `host` configuration option is treated specially. It is parsed as a space-separated list of host names and returned as an array reference when its value is requested.
 
@@ -181,4 +181,4 @@ print "After:  $post_status->{heating}->{target}$units\n";
 exit;
 ```
 
-Hopefully this provides sufficient introduction to be able to produce new scripts for interrogating or controlling the thermostats. Refer to the [Heatmiser V3 System Protocol documentation](HeatmiserProtocol.md) and [Perl DCB data structure documentation](PerlDCBDataStructure.md) for details of all the settings and status that can be read or written.
+Hopefully this provides sufficient introduction to be able to produce new scripts for interrogating or controlling the thermostats. Refer to the [Heatmiser V3 System Protocol documentation](HeatmiserProtocol) and [Perl DCB data structure documentation](PerlDCBDataStructure) for details of all the settings and status that can be read or written.

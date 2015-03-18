@@ -1,6 +1,6 @@
 # Plot Charts via Nginx #
 
-The following instructions were provided by [Seri Al-Najjar](mailto:salnajjar@gmail.com) for using [Nginx](http://wiki.nginx.org/Main) instead of Apache. Follow the instructions for [Logging to a Database](InstallationWebInterface.md) before continuing.
+The following instructions were provided by [Seri Al-Najjar](mailto:salnajjar@gmail.com) for using [Nginx](http://wiki.nginx.org/Main) instead of Apache. Follow the instructions for [Logging to a Database](InstallationWebInterface) before continuing.
 
 
 ---

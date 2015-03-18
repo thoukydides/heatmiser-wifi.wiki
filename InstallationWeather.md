@@ -1,6 +1,6 @@
 # Logging and Charting External Temperature #
 
-Once charting of the thermostat data is working by following the [Web Interface Setup](InstallationWebInterface.md) it is possible to add external temperature data obtained from an online weather service.
+Once charting of the thermostat data is working by following the [Web Interface Setup](InstallationWebInterface) it is possible to add external temperature data obtained from an online weather service.
 
 ## Select a Weather Service ##
 

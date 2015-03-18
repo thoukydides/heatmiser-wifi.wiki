@@ -1,6 +1,6 @@
 # Web Interface Legend #
 
-The [Web Interface](InstallationWebInterface.md) uses a variety of line styles and flags to display the thermostats' activity.
+The [Web Interface](InstallationWebInterface) uses a variety of line styles and flags to display the thermostats' activity.
 
 Note that starting or restarting the daemon results in the current state of the thermostat being recorded, and hence flags being displayed in the web interface, even if there has been no change of state.
 

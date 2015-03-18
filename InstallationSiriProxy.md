@@ -6,7 +6,7 @@ Pete Lamonica's [SiriProxy](https://github.com/plamoni/SiriProxy) allows the con
 
 ## SiriProxy Setup ##
 
-The first step is to install and configure SiriProxy in accordance with its [Setup Instructions](https://github.com/plamoni/SiriProxy#set-up-instructions). This can be quite tricky but some of these [SiriProxy Setup Hints](InstallationSiriProxyHints.md) may be helpful.
+The first step is to install and configure SiriProxy in accordance with its [Setup Instructions](https://github.com/plamoni/SiriProxy#set-up-instructions). This can be quite tricky but some of these [SiriProxy Setup Hints](InstallationSiriProxyHints) may be helpful.
 
 Before continuing verify that SiriProxy is correctly installed by starting Siri and asking it to:
   * `Test Siri Proxy`
@@ -64,7 +64,7 @@ sudo restart siriproxy```
 
 This plugin supports a large number of commands, and is quite flexible about the phrasing and words used. The following are just examples to give an idea of what is possible; experiment or look at the [source code](https://code.google.com/p/heatmiser-wifi/source/browse/trunk/siriproxy/lib/siriproxy-heatmiserwifi.rb) to see what other commands can be used.
 
-If a command that you would expect to work is unrecognised or behaves incorrectly then please [contact the author](Contact.md).
+If a command that you would expect to work is unrecognised or behaves incorrectly then please [contact the author](Contact).
 
 Queries:
   * `What is the hallway thermostat status?`

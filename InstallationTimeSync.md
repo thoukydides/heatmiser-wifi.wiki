@@ -1,6 +1,6 @@
 # Automatic Time Synchronisation #
 
-Once rudimentary communication with the thermostat has been confirmed by following the [Basic Setup](InstallationBasic.md) it is possible to setup automatically synchronising the thermostat's clock to that of the computer on which this software is installed. If this is done then it is advisable to ensure that the computer's clock is itself set automatically via NTP.
+Once rudimentary communication with the thermostat has been confirmed by following the [Basic Setup](InstallationBasic) it is possible to setup automatically synchronising the thermostat's clock to that of the computer on which this software is installed. If this is done then it is advisable to ensure that the computer's clock is itself set automatically via NTP.
 
 ## Set Time Manually ##
 

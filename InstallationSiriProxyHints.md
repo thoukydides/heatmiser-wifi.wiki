@@ -1,6 +1,6 @@
 # SiriProxy Setup Hints #
 
-Installing and configuring [SiriProxy](https://github.com/plamoni/SiriProxy) prior to using [this project's plugin](InstallationSiriProxy.md) can be quite tricky. The following hints may be helpful.
+Installing and configuring [SiriProxy](https://github.com/plamoni/SiriProxy) prior to using [this project's plugin](InstallationSiriProxy) can be quite tricky. The following hints may be helpful.
 
 <font color='red'><b>Note: SiriProxy does not currently work with iOS 7; see <a href='https://github.com/plamoni/SiriProxy/issues/542'>SiriProxy issue 542 on GitHub</a> for details.</b></font>
 

@@ -1,6 +1,6 @@
 # Logging to a Database #
 
-Once rudimentary communication with the thermostat has been confirmed by following the [Basic Setup](InstallationBasic.md) it is possible to setup the daemon that periodically logs the thermostat's status to a database for later charting.
+Once rudimentary communication with the thermostat has been confirmed by following the [Basic Setup](InstallationBasic) it is possible to setup the daemon that periodically logs the thermostat's status to a database for later charting.
 
 ## Install MySQL ##
 
@@ -138,7 +138,7 @@ By default the daemon logs the temperature every 60 seconds. This can be changed
 
 # Plot Charts #
 
-The final step of the installation is to set up a web page to plot charts of the temperature. The following instructions are for the default option of Apache; there are alternative instructions for [Nginx Installation](InstallationWebInterfaceNginx.md).
+The final step of the installation is to set up a web page to plot charts of the temperature. The following instructions are for the default option of Apache; there are alternative instructions for [Nginx Installation](InstallationWebInterfaceNginx).
 
 ## Install Apache ##
 
@@ -224,6 +224,6 @@ If everything has been installed correctly then this should draw a chart with th
 
 If the page completely fails to load then it is likely to be due to Apache's configuration for `/home/*/public_html` directories. If the page loads but just displays an empty list of thermostats then either JavaScript is disabled in the web browser or the `.js` files have not been properly installed. If a **Loading...** message is displayed indefinitely then it is likely to be due to Apache's configuration for symbolic links to cgi-bin scripts. Either way, look at the last few lines of the `/var/log/apache2/error-log` file for clues.
 
-The [Web Interface Legend](WebInterfaceLegend.md) explains the meaning of the different lines and flags that might be displayed on the chart.
+The [Web Interface Legend](WebInterfaceLegend) explains the meaning of the different lines and flags that might be displayed on the chart.
 
-External temperatures can be added to the chart by configuring use of an [Online Weather Service](InstallationWeather.md). Alternatively, setup [Automatic Time Synchronisation](InstallationTimeSync.md) to keep your thermostat's clock accurate and automatically adjust to the start and end of summer (daylight saving) time.
+External temperatures can be added to the chart by configuring use of an [Online Weather Service](InstallationWeather). Alternatively, setup [Automatic Time Synchronisation](InstallationTimeSync) to keep your thermostat's clock accurate and automatically adjust to the start and end of summer (daylight saving) time.

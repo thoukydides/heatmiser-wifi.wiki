@@ -1,6 +1,6 @@
 # JSON Control Interface #
 
-Sometimes it is necessary to use languages other than Perl, for example [SiriProxy](https://github.com/plamoni/SiriProxy) plugins must be written in [Ruby](http://www.ruby-lang.org). To assist integration of these scripts with other languages the `heatmiser_json.pl` script provides full read/write access to the thermostats via a [JavaScript Object Notation (JSON)](http://www.json.org/) encoding. If, however, it is not necessary to use a different language then the [Perl example script](PerlExampleScript.md) might be a better starting point.
+Sometimes it is necessary to use languages other than Perl, for example [SiriProxy](https://github.com/plamoni/SiriProxy) plugins must be written in [Ruby](http://www.ruby-lang.org). To assist integration of these scripts with other languages the `heatmiser_json.pl` script provides full read/write access to the thermostats via a [JavaScript Object Notation (JSON)](http://www.json.org/) encoding. If, however, it is not necessary to use a different language then the [Perl example script](PerlExampleScript) might be a better starting point.
 
 ## Reading from the Thermostat ##
 
@@ -110,4 +110,4 @@ Note that only some of the settings can be written via the thermostat's Wi-Fi sy
 
 ## Further Information ##
 
-Hopefully this provides sufficient information to be able to use this script for interrogating or controlling the thermostats from other languages. The [thermostat.rb](https://code.google.com/p/heatmiser-wifi/source/browse/trunk/siriproxy/lib/thermostat.rb) file from the SiriProxy plugin gives an example of how it can be used from Ruby. Refer to the [Heatmiser V3 System Protocol documentation](HeatmiserProtocol.md) and [Perl DCB data structure documentation](PerlDCBDataStructure.md) for details of all the settings and status that can be read or written.
+Hopefully this provides sufficient information to be able to use this script for interrogating or controlling the thermostats from other languages. The [thermostat.rb](https://code.google.com/p/heatmiser-wifi/source/browse/trunk/siriproxy/lib/thermostat.rb) file from the SiriProxy plugin gives an example of how it can be used from Ruby. Refer to the [Heatmiser V3 System Protocol documentation](HeatmiserProtocol) and [Perl DCB data structure documentation](PerlDCBDataStructure) for details of all the settings and status that can be read or written.
