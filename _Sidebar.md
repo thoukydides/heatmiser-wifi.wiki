@@ -1,6 +1,6 @@
  * [Project Home](https://github.com/thoukydides/heatmiser-wifi)
  * Installation Instructions
-   * [[Introduction|Installation]]
+   * [[Introduction|Home]]
    * [[Basic Setup|InstallationBasic]]
    * [[Web Interface|InstallationWebInterface]] (or using  [[Nginx|InstallationWebInterfaceNginx]])
    * [[Web Interface External Temperature|InstallationWeather]]
@@ -14,8 +14,8 @@
    * [[JSON Control Interface|JSONControlScript]]
    * [[Perl DCB Data Structure|PerlDCBDataStructure]]
    * [[Heatmiser Protocol|HeatmiserProtocol]]
- * [[Acknowledgements|Acknowledgements]]
- * [[Contact|Contact]]
+ * [[Acknowledgements]]
+ * [[Contact]]
  * Heatmiser Websites
    * [Wi-Fi Thermostats](http://www.heatmiser.com/index.php/thermostats/wifi-thermostat-series)
    * [Shop](http://www.heatmisershop.co.uk/)
