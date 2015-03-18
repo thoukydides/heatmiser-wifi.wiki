@@ -1,2 +1,4 @@
-***
-<div align=right><sup>© Copyright 2011, 2012, 2013, 2014, 2015 Alexander Thoukydides</sup></div>
+[Project Home](https://github.com/thoukydides/heatmiser-wifi) *|*
+[[Installation]] *|*
+[[Contact]] *|*
+&copy; Copyright 2011-2015 Alexander Thoukydides
