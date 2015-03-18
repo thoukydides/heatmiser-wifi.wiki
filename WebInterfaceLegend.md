@@ -7,8 +7,9 @@ Note that starting or restarting the daemon results in the current state of the 
 ## Lines for Central Heating ##
 
 The following line styles and colours are used to show the various temperatures:
-| **Style** | **Description** |
-|:----------|:----------------|
+
+| Style | Description |
+|:------|:------------|
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-line-room.png)   | Room temperature as measured by the thermostat |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-line-target.png) | Target temperature that the thermostat is/was trying to achieve |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-line-comfort.png) | Comfort level programmed target temperature (shown even if the heating is switched off to provide a guide as to the preferred temperature profile) |
@@ -20,8 +21,9 @@ The small navigator chart shows the same room temperature data as the main chart
 ## Flags for Central Heating ##
 
 The reason for changes to the target room temperature are indicated by circular flags just above the target temperature line:
-| **Flag** | **Description** |
-|:---------|:----------------|
+
+| Flag | Description |
+|:-----|:------------|
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-off.png)  | The thermostat is switched off |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-holiday.png) | Holiday mode, frost protection enabled until return date |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-away.png) | Summer mode, frost protection enabled indefinitely |
@@ -29,16 +31,18 @@ The reason for changes to the target room temperature are indicated by circular 
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-manual.png) | Temperature adjusted manually, until next programmed comfort level |
 
 Two additional flags for normal timer operation are currently disabled, but can be displayed by uncommenting the relevant lines of the `index.html` file:
-| **Flag** | **Description** |
-|:---------|:----------------|
+
+| Flag | Description |
+|:-----|:------------|
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-comfort.png) | Target temperature is the programmed comfort level |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-heating-optimum.png) | Optimum start has increased the target temperature ahead of the next programmed comfort level |
 
 ## Flags for Hot Water ##
 
 If the thermostat also controls hot water then changes to its state are indicated by square flags at the bottom of the chart:
-| **Flag** | **Description** |
-|:---------|:----------------|
+
+| Flag | Description |
+|:-----|:------------|
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-hotwater-off.png) | The thermostat is switched off |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-hotwater-holiday-off.png) | Holiday mode, hot water disabled until return date |
 | ![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/legend-flag-hotwater-away-off.png) | Away mode, hot water disabled indefinitely |
