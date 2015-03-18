@@ -220,7 +220,7 @@ Open the new web page in a web browser such as Chrome, Firefox, Internet Explore
 
 If everything has been installed correctly then this should draw a chart with the recent temperatures:
 
-<p align='center'> <img src='http://heatmiser-wifi.googlecode.com/svn/wiki/chart-raspberrypi.png' /> </p>
+![](https://raw.githubusercontent.com/wiki/thoukydides/heatmiser-wifi/chart-raspberrypi.png)
 
 If the page completely fails to load then it is likely to be due to Apache's configuration for `/home/*/public_html` directories. If the page loads but just displays an empty list of thermostats then either JavaScript is disabled in the web browser or the `.js` files have not been properly installed. If a **Loading...** message is displayed indefinitely then it is likely to be due to Apache's configuration for symbolic links to cgi-bin scripts. Either way, look at the last few lines of the `/var/log/apache2/error-log` file for clues.
 
