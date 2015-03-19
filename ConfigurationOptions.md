@@ -10,11 +10,11 @@ Each script searches for configuration options in the following sequence (with t
 
 ## File Format ##
 
-A minimal`/etc/heatmiser.conf` or `~/.heatmiser` configuration file to connect to thermostat with hostname `heatmiser` using PIN access code `1234` would look like:
-```nocode
-
+A minimal `/etc/heatmiser.conf` or `~/.heatmiser` configuration file to connect to thermostat with hostname `heatmiser` using PIN access code `1234` would look like:
+```nginx
 HOST        heatmiser
-PIN         1234```
+PIN         1234
+```
 
 Each option appears on a line by itself, with the option name followed by spaces and then the value(s). Blank lines and those starting with a hash character (`#`) are ignored.
 
@@ -22,8 +22,8 @@ Each option appears on a line by itself, with the option name followed by spaces
 
 The following options can be configured:
 
-| **File Option** | **Command Line Option** | **Default Value** | **Description** |
-|:----------------|:------------------------|:------------------|:----------------|
+| File Option | Command Line Option | Default Value | Description |
+|:------------|:--------------------|:--------------|:------------|
 | `DBPASSWORD` | `-a` _password_ |  | Password for connecting to the database |
 | `DBSOURCE` | `-s` _source_ | `dbi:mysql:heatmiser` | The data source name used for connecting to the database |
 | `DBUSER` | `-u` _username_ | `heatmiser` | The user for connecting to the database |
