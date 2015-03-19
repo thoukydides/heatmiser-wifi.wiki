@@ -1,53 +1,61 @@
 # Voice Control from an iPhone or iPad via SiriProxy #
 
-Pete Lamonica's [SiriProxy](https://github.com/plamoni/SiriProxy) allows the connection between an iPhone or iPad and Apple's Siri servers to be intercepted. Plugins can then be used to locally extend the functionality of Siri. This project includes such a plugin to enable Heatmiser Wi-Fi thermostats to be interrogated and controled by voice from iOS devices. It supports multiple heterogeneous Wi-Fi thermostats with full control over both central heating and hot water settings.
+Pete Lamonica's [SiriProxy](https://github.com/plamoni/SiriProxy) allows the connection between an iPhone or iPad and Apple's Siri servers to be intercepted. Plugins can then be used to locally extend the functionality of Siri. This project includes such a plugin to enable Heatmiser Wi-Fi thermostats to be interrogated and controlled by voice from iOS devices. It supports multiple heterogeneous Wi-Fi thermostats with full control over both central heating and hot water settings.
 
-<font color='red'><b>Note: SiriProxy does not currently work with iOS 7; see <a href='https://github.com/plamoni/SiriProxy/issues/542'>SiriProxy issue 542 on GitHub</a> for details.</b></font>
+**Note: SiriProxy does not currently work with iOS 7; see [SiriProxy issue 542](https://github.com/plamoni/SiriProxy/issues/542) for details.**
 
 ## SiriProxy Setup ##
 
 The first step is to install and configure SiriProxy in accordance with its [Setup Instructions](https://github.com/plamoni/SiriProxy#set-up-instructions). This can be quite tricky but some of these [SiriProxy Setup Hints](InstallationSiriProxyHints) may be helpful.
 
 Before continuing verify that SiriProxy is correctly installed by starting Siri and asking it to:
-  * `Test Siri Proxy`
+```
+Test Siri Proxy
+```
 
 If everything is working then it should respond with:
-<blockquote><pre>Siri Proxy is up and running!</pre></blockquote>
+> ```
+Siri Proxy is up and running!
+```
 
 ## HeatmiserWiFi SiriProxy Plugin Configuration ##
 
 For systems that only have a single thermostat it is straightforward to add and configure this plugin. Start by adding the following lines to the end of `~/.siriproxy/config.yml` file:
-<blockquote><pre>    - name: 'HeatmiserWiFi'<br>
-path: '~/heatmiser-wifi-read-only/siriproxy'</pre></blockquote>
+```yaml
+    - name: 'HeatmiserWiFi'
+      path: '~/heatmiser-wifi-read-only/siriproxy'
+```
 
 These can be copied from the included `~/heatmiser-wifi-read-only/siriproxy/config-info.yml` file.
 
 Next tell SiriProxy to update the necessary gems:
-```sh
-
-siriproxy bundle```
+```bash
+siriproxy bundle
+```
 
 Finally, restart SiriProxy to load the new plugin:
-```sh
-
-sudo restart siriproxy```
+```bash
+sudo restart siriproxy
+```
 
 It is a good idea to check the logging output from SiriProxy to verify that the plugin is being loaded without any errors being reported:
-```sh
-
-sudo tail -f /var/log/upstart/siriproxy.log```
+```bash
+sudo tail -f /var/log/upstart/siriproxy.log
+```
 
 ### Configuration of Multiple Thermostats ###
 
 If there are multiple thermostats then define friendly names for them. These can then be used in voice commands to specify the thermostat(s) to be controlled. This configuration is also done in the `~/.siriproxy/config.yml` file:
-<blockquote><pre>    - name: 'HeatmiserWiFi'<br>
-path: '~/heatmiser-wifi-read-only/siriproxy'<br>
-thermostats:<br>
-'heatmiser':<br>
-- 'hallway'<br>
-'192.168.0.42':<br>
-- 'bedroom'<br>
-- 'my bedroom'</pre></blockquote>
+```yaml
+    - name: 'HeatmiserWiFi'
+      path: '~/heatmiser-wifi-read-only/siriproxy'
+      thermostats:
+        'heatmiser':
+        - 'hallway'
+        '192.168.0.42':
+        - 'bedroom'
+        - 'my bedroom'
+```
 
 For each thermostat the hostname or IP address is given first followed by a list of aliases which may be used in voice commands. All of the hostnames and aliases should be enclosed within quotation marks. This example defines two thermostats: the first with hostname `heatmiser` and an alias of `hallway`, and the second with IP address `192.168.0.42` and two aliases `bedroom` and `my bedroom`.
 
@@ -56,13 +64,13 @@ The hostnames should exactly match those listed on the `HOST` line of the `/etc/
 The first alias listed for each thermostat should be its preferred name; this will always be used to identify that thermostat in Siri's responses (with any occurence of `my` changed to `your`). Do not include `thermostat` as part of the aliases since that is added automatically.
 
 After editing the configuration file SiriProxy should be restarted for the changes to take effect:
-```sh
-
-sudo restart siriproxy```
+```bash
+sudo restart siriproxy
+```
 
 ## Supported Voice Commands ##
 
-This plugin supports a large number of commands, and is quite flexible about the phrasing and words used. The following are just examples to give an idea of what is possible; experiment or look at the [source code](https://code.google.com/p/heatmiser-wifi/source/browse/trunk/siriproxy/lib/siriproxy-heatmiserwifi.rb) to see what other commands can be used.
+This plugin supports a large number of commands, and is quite flexible about the phrasing and words used. The following are just examples to give an idea of what is possible; experiment or look at the [source code](https://github.com/thoukydides/heatmiser-wifi/blob/master/siriproxy/lib/siriproxy-heatmiserwifi.rb) to see what other commands can be used.
 
 If a command that you would expect to work is unrecognised or behaves incorrectly then please [contact the author](Contact).
 
@@ -73,7 +81,7 @@ Queries:
 Actions:
   * `Switch the hallway and bedroom thermostats on.`
   * `Turn off the Heatmiser thermostat.`
-  * ~~`Set the thermostat to holiday mode until 25 December.`~~ _(implementation not yet complete)_
+  * ~~`Set the thermostat to holiday mode until 25 December.`~~ *(implementation not yet complete)*
   * `Cancel all thermostats away mode.`
   * `Cancel on holiday for bedroom thermostat.`
 
