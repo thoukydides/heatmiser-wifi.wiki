@@ -9,21 +9,21 @@ Most problems with the web interface not working are likely to be due to the con
 If the web browser is unable to find the web server then it is most likely to be due to either the URL being mistyped or address resolution not working on the local network.
 
 Check that the URL has been correctly entered. If it has then try ping'ing the server from a command line on the same machine as the web browser:
+```bash
+ping webserver
+```
+> ```
+Pinging webserver [192.168.0.42] with 32 bytes of data:
+Reply from 192.168.0.42: bytes=32 time<1ms TTL=64
+Reply from 192.168.0.42: bytes=32 time<1ms TTL=64
+Reply from 192.168.0.42: bytes=32 time<1ms TTL=64
+Reply from 192.168.0.42: bytes=32 time<1ms TTL=64
 
-```sh
-
-ping webserver```
-<blockquote><pre>
-Pinging webserver [192.168.0.42] with 32 bytes of data:<br>
-Reply from 192.168.0.42: bytes=32 time<1ms TTL=64<br>
-Reply from 192.168.0.42: bytes=32 time<1ms TTL=64<br>
-Reply from 192.168.0.42: bytes=32 time<1ms TTL=64<br>
-Reply from 192.168.0.42: bytes=32 time<1ms TTL=64<br>
-<br>
-Ping statistics for 192.168.0.42:<br>
-Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),<br>
-Approximate round trip times in milli-seconds:<br>
-Minimum = 0ms, Maximum = 0ms, Average = 0ms</pre></blockquote>
+> Ping statistics for 192.168.0.42:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+Minimum = 0ms, Maximum = 0ms, Average = 0ms
+```
 
 If the problem is with address resolution then either use the server's IP address, e.g. `http://192.168.0.42/~user/heatmiser-wifi/`, or add an entry to the computer's `hosts` file (`%WinDir%\hosts` or `%SystemRoot%\system32\drivers\etc\hosts` on Windows, `/etc/hosts` on Linux and recent versions of Mac OS X).
 
@@ -31,23 +31,25 @@ If the problem is with address resolution then either use the server's IP addres
 
 If the web browser can resolve the webserver's address, but connect to the Apache server, then it is likely that the server is not running. Start it using:
 
-```sh
-
-sudo /etc/init.d/apache2 start```
-<blockquote><pre>
-* Starting web server apache2   [ OK ] </pre></blockquote>
+```bash
+sudo /etc/init.d/apache2 start
+```
+> ```
+* Starting web server apache2   [ OK ]
+```
 
 ### "Not Found" Error ###
 
 If the web server returns an error page indicating that the requested URL was not found then it is likely to be due to either Apache not being configured properly or the web interface files not being properly installed.
 
 Verify that the Apache `userdir` module is installed (required to serve files in `/home/*/public_html` directories) by checking that the corresponding symbolic links exist:
-```sh
-
-atompc:/etc/apache2/mods-enabled> ls -l /etc/apache2/mods-enabled/userdir.*```
-<blockquote><pre>
-lrwxrwxrwx 1 root root 30 Mar 27  2011 /etc/apache2/mods-enabled/userdir.conf -> ../mods-available/userdir.conf<br>
-lrwxrwxrwx 1 root root 30 Mar 27  2011 /etc/apache2/mods-enabled/userdir.load -> ../mods-available/userdir.load</pre></blockquote>
+```bash
+ls -l /etc/apache2/mods-enabled/userdir.*
+```
+> ```
+lrwxrwxrwx 1 root root 30 Mar 27  2011 /etc/apache2/mods-enabled/userdir.conf -> ../mods-available/userdir.conf
+lrwxrwxrwx 1 root root 30 Mar 27  2011 /etc/apache2/mods-enabled/userdir.load -> ../mods-available/userdir.load
+```
 
 If those symbolic links exist then check the last few lines of the `/var/log/apache2/error.log` file for any reports of files that do not exist. Either correctly install the files at the reported locations or correct the URL to access the files where they have been installed.
 
