@@ -1,4 +1,4 @@
-[Project Home](https://github.com/thoukydides/heatmiser-wifi) *|*
+[Home](https://github.com/thoukydides/heatmiser-wifi) *|*
 [[Installation|Home]] *|*
 [[Troubleshooting|InstallationTroubleshooting]] *|*
 [[Contact]] *|*
