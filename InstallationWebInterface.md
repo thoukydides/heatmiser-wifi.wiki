@@ -95,7 +95,10 @@ If this worked successfully then the `/var/log/heatmiser` file should contain:
 >>>> heatmiser_daemon started >>>>
 ```
 
-If any errors are displayed either in the terminal or in the log file then they need to be resolved before continuing.
+If any errors are displayed either in the terminal or in the log file then they need to be resolved before continuing. Most `upstart` issues can be fixed by performing a reboot (do NOT just switch the power off):
+```bash
+sudo reboot
+```
 
 The daemon should automatically create the database tables that it requires. These can be checked by reconnecting to MySQL:
 ```bash
