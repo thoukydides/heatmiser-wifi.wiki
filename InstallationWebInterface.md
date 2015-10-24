@@ -168,7 +168,7 @@ sudo a2enmod userdir
 
 Additional configuration is likely to be required if the `root` user is used; this is not recommended.
 
-Ensure that the web server accepts symbolic links for running cgi-bin scripts. This involves editing `/etc/apache2/sites-available/default` and replacing `+SymLinksIfOwnerMatch` by `-SymLinksIfOwnerMatch +FollowSymLinks`. There will probably be a section of the file that resembles:
+Ensure that the web server accepts symbolic links for running cgi-bin scripts. Find the file that contains the following (usually either `etc/apache2/conf-available/serve-cgi-bin.conf` or `/etc/apache2/sites-available/default` depending on the version of Apache):
 ```apache
 ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
 <Directory "/usr/lib/cgi-bin">
@@ -179,7 +179,7 @@ ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
 </Directory>
 ```
 
-This should be changed to:
+Replace `+SymLinksIfOwnerMatch` by `-SymLinksIfOwnerMatch +FollowSymLinks` to give:
 ```apache
 ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
 <Directory "/usr/lib/cgi-bin">
@@ -190,8 +190,9 @@ ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
 </Directory>
 ```
 
-Restart Apache to use the new configuration using:
+Ensure that the cgi-bin configuration is enabled and restart Apache to use the new configuration using:
 ```bash
+sudo a2enconf serve-cgi-bin
 sudo /etc/init.d/apache2 reload
 ```
 
