@@ -192,6 +192,7 @@ ScriptAlias /cgi-bin/ /usr/lib/cgi-bin/
 
 Ensure that the cgi-bin configuration is enabled and restart Apache to use the new configuration using:
 ```bash
+sudo a2enmod cgi
 sudo a2enconf serve-cgi-bin
 sudo /etc/init.d/apache2 reload
 ```
